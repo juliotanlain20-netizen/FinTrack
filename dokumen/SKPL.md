@@ -87,7 +87,17 @@ Fitur AI Budget Recommendation dan E-Toll Card Shop termasuk dalam rencana penge
 
 ### 1.4 Referensi
 
-TODO: Lengkapi referensi dokumen, standar, dan sumber yang digunakan dalam penyusunan SKPL.
+Dokumen dan sumber yang digunakan sebagai acuan dalam penyusunan SKPL FinTrack adalah sebagai berikut:
+
+1. **Dokumen Deskripsi Perancangan Perangkat Lunak (DPPL) FinTrack**, sebagai acuan rancangan teknis sistem, arsitektur perangkat lunak, modul, antarmuka, dan database.
+2. **Dokumentasi kode sumber aplikasi FinTrack**, sebagai acuan implementasi fitur, struktur kelas, Servlet, DAO, model, dan alur pemrosesan aplikasi.
+3. **Struktur database MySQL FinTrack**, sebagai acuan entitas, atribut, primary key, foreign key, constraint, dan relasi antartabel.
+4. **Konfigurasi proyek pada `pom.xml`**, sebagai acuan library dan dependensi yang digunakan dalam aplikasi.
+5. **Dokumentasi rancangan antarmuka FinTrack pada Figma**, sebagai acuan rancangan visual dan struktur antarmuka pengguna.
+6. **Dokumentasi Apache Tomcat**, sebagai acuan lingkungan application server aplikasi web Java.
+7. **Dokumentasi MySQL**, sebagai acuan penggunaan sistem manajemen basis data.
+8. **Dokumentasi Java Servlet dan JavaServer Pages (JSP)**, sebagai acuan implementasi aplikasi web.
+9. **Dokumentasi Bootstrap 5.3.0**, sebagai acuan komponen dan tata letak antarmuka.
 
 ## 2. Deskripsi Umum
 
@@ -296,7 +306,25 @@ Aplikasi dijalankan melalui perangkat yang dapat mengakses browser dan menjalank
 
 Pada tahap pengembangan, aplikasi diakses secara lokal melalui browser dan berkomunikasi dengan application server serta database melalui lingkungan lokal.
 
-TODO: Lengkapi alamat dan konfigurasi koneksi aplikasi jika diperlukan.
+Komunikasi antara komponen aplikasi menggunakan mekanisme berikut:
+
+| Komponen | Konfigurasi |
+|---|---|
+| Client | Google Chrome |
+| Application Server | Apache Tomcat 8.5.96 |
+| Protokol aplikasi | HTTP |
+| Database Server | MySQL |
+| Host Database | `localhost` |
+| Port Database | `3306` |
+| Nama Database | `fintrack_db` |
+| Database Access | JDBC |
+| JDBC Driver | MySQL Connector/J |
+| Driver Class | `com.mysql.cj.jdbc.Driver` |
+
+Aplikasi terhubung ke database menggunakan JDBC dengan format koneksi:
+jdbc:mysql://localhost:3306/fintrack_db
+
+Koneksi database dikelola melalui kelas JDBC, yang menggunakan DriverManager untuk membuat koneksi ke MySQL. Konfigurasi tersebut digunakan untuk lingkungan pengembangan lokal dan dapat disesuaikan apabila aplikasi dipindahkan ke lingkungan deployment yang berbeda.
 
 ## 5. Kebutuhan Nonfungsional
 
@@ -460,11 +488,22 @@ Pengujian aplikasi dilakukan secara manual dengan menggunakan skenario data vali
 
 | ID Test Case | Fitur | Skenario Pengujian | Data Masukan | Hasil yang Diharapkan | Hasil Aktual | Status |
 |---|---|---|---|---|---|---|
-| TC-001 | Login | TODO | TODO | TODO | TODO | TODO |
-| TC-002 | Registrasi | TODO | TODO | TODO | TODO | TODO |
-| TC-003 | Transaksi | TODO | TODO | TODO | TODO | TODO |
-| TC-004 | Dompet | TODO | TODO | TODO | TODO | TODO |
-| TC-005 | Budget | TODO | TODO | TODO | TODO | TODO |
+| TC-001 | Registrasi | Melakukan registrasi dengan data baru | Data akun baru | Akun berhasil dibuat | Registrasi berhasil | Berhasil |
+| TC-002 | Registrasi | Melakukan registrasi menggunakan data yang sama | Data akun yang sudah terdaftar | Sistem menolak registrasi dan menampilkan pesan bahwa akun sudah terdaftar | Registrasi ditolak karena data sudah terdaftar | Berhasil |
+| TC-003 | Login | Login menggunakan data yang benar | Username/email dan password benar | Pengguna berhasil masuk ke dashboard | Berhasil masuk ke dashboard | Berhasil |
+| TC-004 | Login | Login menggunakan data yang salah | Username/email atau password salah | Sistem menolak login | Login tidak berhasil | Berhasil |
+| TC-005 | Dompet | Menambahkan dompet baru | Informasi dompet | Dompet berhasil ditambahkan | Dompet berhasil ditambahkan | Berhasil |
+| TC-006 | Transaksi | Menambahkan transaksi | Data transaksi | Transaksi berhasil disimpan | Transaksi berhasil ditambahkan | Berhasil |
+| TC-007 | Transaksi | Menghapus transaksi | Transaksi yang dipilih | Transaksi berhasil dihapus | Transaksi berhasil dihapus | Berhasil |
+| TC-008 | Kategori | Menambahkan kategori baru | Nama kategori | Kategori berhasil ditambahkan | Kategori berhasil ditambahkan | Berhasil |
+| TC-009 | Budget | Menambahkan budget baru | Nama kategori dan nominal budget | Budget berhasil disimpan | Budget berhasil ditambahkan | Berhasil |
+| TC-010 | Budget | Melewati batas budget | Pengeluaran melebihi nominal budget | Sistem menampilkan notifikasi | Notifikasi berhasil muncul | Berhasil |
+| TC-011 | Notifikasi | Menandai notifikasi telah dibaca | Notifikasi yang belum dibaca | Status notifikasi berubah menjadi telah dibaca | Berhasil ditandai telah dibaca | Berhasil |
+| TC-012 | Profil | Memperbarui informasi profil | Informasi profil terbaru | Informasi profil berhasil diperbarui | Informasi profil berhasil diperbarui | Berhasil |
+| TC-013 | Export Transaksi | Mengekspor data transaksi | Data transaksi yang akan diekspor | File data transaksi berhasil diunduh | Export data transaksi berhasil | Berhasil |
+| TC-014 | E-Money Shop | Membuka halaman Shop | Mengakses menu Shop | Sistem menampilkan halaman E-Money Shop | E-Money Shop berhasil ditampilkan | Berhasil |
+| TC-015 | Favorit | Menambahkan dan menghapus produk favorit | Produk yang dipilih | Produk dapat ditambahkan dan dihapus dari daftar favorit | Berhasil menambahkan dan menghapus produk favorit | Berhasil |
+| TC-016 | Cart | Menambahkan produk ke keranjang | Produk yang dipilih | Produk berhasil ditambahkan ke keranjang | Produk berhasil ditambahkan ke cart | Berhasil |
 
 ### 7.2 Fitur yang Belum Diimplementasikan
 
