@@ -121,9 +121,63 @@ flowchart TD
 
 # 3. Perancangan Modul
 
+Diagram Modul
+```mermaid
+flowchart TD
+    U[User]
+
+    U --> AUTH[Modul Autentikasi]
+    U --> DASH[Modul Dashboard]
+    U --> TRX[Modul Transaksi]
+    U --> WAL[Modul Dompet]
+    U --> CAT[Modul Kategori]
+    U --> BUD[Modul Budget]
+    U --> REP[Modul Laporan & Ekspor]
+    U --> PROF[Modul Profil]
+    U --> NOTIF[Modul Notifikasi]
+
+    AUTH --> JSP[JSP / Web Interface]
+    DASH --> JSP
+    TRX --> JSP
+    WAL --> JSP
+    CAT --> JSP
+    BUD --> JSP
+    REP --> JSP
+    PROF --> JSP
+    NOTIF --> JSP
+
+    JSP --> SERV[Java Servlet]
+
+    SERV --> DAO[Data Access Object / DAO]
+
+    DAO --> JDBC[JDBC]
+    JDBC --> DB[(MySQL Database)]
+```
+
 ## 3.1 Modul Autentikasi
 
 Modul autentikasi bertanggung jawab dalam proses registrasi, login, dan logout pengguna.
+
+Activity Diagram
+```mermaid
+flowchart TD
+    A([Mulai]) --> B[Masukkan username/email dan password]
+    B --> C[Validasi input]
+    C --> D{Data valid?}
+    D -- Tidak --> E[Tampilkan pesan kesalahan]
+    E --> B
+    D -- Ya --> F[Ambil data user dari database]
+    F --> G{User ditemukan?}
+    G -- Tidak --> H[Tampilkan login gagal]
+    H --> B
+    G -- Ya --> I[Verifikasi password dengan BCrypt]
+    I --> J{Password sesuai?}
+    J -- Tidak --> H
+    J -- Ya --> K[Buat HttpSession]
+    K --> L[Simpan user pada session]
+    L --> M[Redirect ke halaman aplikasi]
+    M --> N([Selesai])
+```
 
 **Fungsi utama:**
 - Mendaftarkan akun pengguna.
@@ -166,6 +220,25 @@ Data dashboard diperoleh dari transaksi dan dompet yang dimiliki pengguna. Dashb
 ## 3.3 Modul Transaksi
 
 Modul transaksi digunakan untuk mencatat dan mengelola pemasukan serta pengeluaran pengguna.
+
+Activity Diagram
+```mermaid
+flowchart TD
+    A([Mulai]) --> B[User membuka halaman Transactions]
+    B --> C[Pilih Add Transaction]
+    C --> D[Masukkan data transaksi]
+    D --> E[Validasi data]
+    E --> F{Data valid?}
+    F -- Tidak --> G[Tampilkan pesan kesalahan]
+    G --> D
+    F -- Ya --> H[Simpan transaksi ke database]
+    H --> I{Jenis transaksi}
+    I -- Income --> J[Tambah saldo wallet]
+    I -- Expense --> K[Kurangi saldo wallet]
+    J --> L[Tampilkan transaksi]
+    K --> L
+    L --> M([Selesai])
+```
 
 **Data transaksi:**
 
@@ -233,6 +306,25 @@ Kategori pribadi hanya dapat dilihat dan dikelola oleh pemiliknya. Apabila kateg
 ## 3.6 Modul Budget Management
 
 Modul Budget Management digunakan untuk mengatur batas anggaran pengeluaran berdasarkan kategori dan periode bulanan.
+
+Activity Diagram
+```mermaid
+flowchart TD
+    A([Mulai]) --> B[User membuka Budget]
+    B --> C[Pilih kategori dan periode]
+    C --> D[Masukkan nominal budget dan threshold]
+    D --> E[Validasi data]
+    E --> F{Budget duplikat?}
+    F -- Ya --> G[Tampilkan pesan kesalahan]
+    G --> C
+    F -- Tidak --> H[Simpan budget]
+    H --> I[Hitung penggunaan budget]
+    I --> J{Mencapai threshold?}
+    J -- Tidak --> K[Tampilkan budget]
+    J -- Ya --> L[Buat Budget Warning Notification]
+    L --> K
+    K --> M([Selesai])
+```
 
 **Operasi modul:**
 - Membuat anggaran.
@@ -673,6 +765,27 @@ Pengujian mencakup:
 
 Hasil pengujian dicatat berdasarkan kondisi yang diharapkan dan hasil aktual aplikasi.
 
+### 7.4 Hasil Pengujian Implementasi
+
+| ID Test Case | Fitur | Skenario Pengujian | Data Masukan | Hasil yang Diharapkan | Hasil Aktual | Status |
+|---|---|---|---|---|---|---|
+| DP-TC-01 | Registrasi | Registrasi dengan data baru | Data akun baru | Akun berhasil dibuat | Registrasi berhasil | Berhasil |
+| DP-TC-02 | Registrasi | Registrasi dengan data yang sudah terdaftar | Data akun yang sama | Sistem menolak registrasi | Registrasi ditolak karena sudah terdaftar | Berhasil |
+| DP-TC-03 | Login | Login dengan data benar | Username/email dan password benar | Pengguna masuk ke dashboard | Berhasil masuk ke dashboard | Berhasil |
+| DP-TC-04 | Login | Login dengan data salah | Username/email atau password salah | Sistem menolak login | Login tidak berhasil | Berhasil |
+| DP-TC-05 | Dompet | Menambahkan dompet | Informasi dompet | Dompet berhasil disimpan | Dompet berhasil ditambahkan | Berhasil |
+| DP-TC-06 | Transaksi | Menambahkan transaksi | Data transaksi | Transaksi tersimpan | Transaksi berhasil ditambahkan | Berhasil |
+| DP-TC-07 | Transaksi | Menghapus transaksi | Transaksi yang dipilih | Transaksi terhapus | Transaksi berhasil dihapus | Berhasil |
+| DP-TC-08 | Kategori | Menambahkan kategori | Nama kategori | Kategori tersimpan | Kategori berhasil ditambahkan | Berhasil |
+| DP-TC-09 | Budget | Menambahkan budget | Nama kategori dan nominal budget | Budget tersimpan | Budget berhasil ditambahkan | Berhasil |
+| DP-TC-10 | Budget | Melewati batas budget | Pengeluaran melebihi nominal budget | Notifikasi ditampilkan | Notifikasi berhasil muncul | Berhasil |
+| DP-TC-11 | Notifikasi | Menandai notifikasi telah dibaca | Notifikasi yang belum dibaca | Status notifikasi berubah | Berhasil ditandai telah dibaca | Berhasil |
+| DP-TC-12 | Profil | Memperbarui informasi profil | Informasi profil terbaru | Profil berhasil diperbarui | Informasi profil berhasil diperbarui | Berhasil |
+| DP-TC-13 | Export Transaksi | Mengekspor data transaksi | Data transaksi | File berhasil diunduh | Export data transaksi berhasil | Berhasil |
+| DP-TC-14 | E-Money Shop | Menampilkan halaman Shop | Akses menu Shop | Halaman E-Money Shop ditampilkan | E-Money Shop berhasil ditampilkan | Berhasil |
+| DP-TC-15 | Favorit | Menambahkan dan menghapus produk favorit | Produk yang dipilih | Produk dapat ditambah dan dihapus dari favorit | Berhasil menambahkan dan menghapus produk favorit | Berhasil |
+| DP-TC-16 | Cart | Menambahkan produk ke cart | Produk yang dipilih | Produk berhasil masuk ke keranjang | Produk berhasil ditambahkan ke cart | Berhasil |
+
 # 8. Fitur yang Direncanakan
 
 Bagian ini menjelaskan fitur yang telah masuk dalam rancangan pengembangan, tetapi belum diimplementasikan pada versi FinTrack yang didokumentasikan.
@@ -722,9 +835,9 @@ Status pesanan yang direncanakan adalah Menunggu Pembayaran, Diproses, Dikirim, 
 | 1 | ERD | ERD terbaru dimasukkan pada Bagian 5.3 |
 | 2 | Struktur tabel | Struktur 20 tabel dirinci pada Bagian 5.4 berdasarkan definisi SQL yang didokumentasikan.|
 | 3 | Relasi database | Foreign key dan aturan penghapusan dijelaskan pada Bagian 5.5. |
-| 4 | Diagram modul | TODO: Disesuaikan dengan struktur kode |
-| 5 | Diagram aktivitas | TODO: Ditambahkan jika diperlukan |
-| 6 | Dokumentasi pengujian | TODO: Melengkapi hasil pengujian aktual |
+| 4 | Diagram modul | Dimasukkan pada Bagian 3 |
+| 5 | Diagram aktivitas | Dimasukkan pada Bagian 3.2, 3.2, 3.6 |
+| 6 | Dokumentasi pengujian | Menambahkan table pengujian pada Bagian 7.3 |
 
 ## 9.2 Referensi Dokumen
 
