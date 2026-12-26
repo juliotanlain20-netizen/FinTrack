@@ -5,7 +5,7 @@
 **Mata Kuliah:** Implementasi dan Pengujian Perangkat Lunak  
 **Program Studi:** Informatika, Direktorat Kampus Surabaya, Universitas Telkom  
 **Dosen Pengampu:** Daud Muhajir, S.Kom., M.Kom.  
-**Versi Dokumen:** 1.3  
+**Versi Dokumen:** 1.4  
 **Tahun:** 2026
 
 ### Anggota Kelompok
@@ -28,6 +28,7 @@
 | 1.1 | 21 Desember 2026 | Pembaruan perancangan database, meliputi ERD terbaru, struktur tabel, atribut, primary key, foreign key, dan relasi antartabel. | Kelompok FinTrack |
 | 1.2 | 24 Desember 2026 | Pembaruan rancangan modul dan ruang lingkup implementasi, termasuk Budget Management, AI Budget Recommendation, dan E-Toll Card Shop yang telah diimplementasikan. | Kelompok FinTrack |
 | 1.3 | 25 Desember 2026 | Pembaruan dokumen uji coba (DUPL) & Spesifikasi versi database server yang digunakan | Kelompok FinTrack |
+| 1.4 | 26 Desember 2026 | Penyesuaian rancangan fitur AI, E-Toll Card Shop, kategori, dan database serta implementasi terbaru | Kelompok FinTrack |
 
 
 ---
@@ -253,7 +254,7 @@ Modul dompet digunakan untuk mengelola beberapa sumber penyimpanan uang milik pe
 - Menghapus dompet.
 - Mengubah saldo dompet secara langsung.
 
-Saldo dompet diperbarui berdasarkan transaksi yang dilakukan. Pengguna juga dapat mengubah saldo secara manual tanpa membuat transaksi baru. Nilai saldo awal sebesar Rp0 diperbolehkan.
+Saldo dompet diperbarui berdasarkan transaksi yang dilakukan. Pengguna juga dapat mengubah saldo secara manual tanpa membuat transaksi baru. Nilai saldo awal sebesar Rp0 diperbolehkan. Setelah dompet dihapus, riwayat transaksi tetap ada, tetapi nama dompetnya tidak ditampilkan.
 
 ## 3.5 Modul Kategori
 
@@ -268,7 +269,7 @@ Kategori terdiri atas kategori bawaan sistem dan kategori yang dibuat oleh pengg
 - Mengubah kategori pribadi.
 - Menghapus kategori pribadi.
 
-Kategori pribadi hanya dapat dikelola oleh pemiliknya. Penghapusan kategori dapat memengaruhi tampilan nama kategori pada riwayat transaksi yang sebelumnya menggunakan kategori tersebut sesuai dengan perilaku relasi data yang diterapkan pada database.
+Kategori tambahan saat ini masih dapat dilihat oleh semua pengguna. Pembatasan agar hanya dapat diakses pembuatnya direncanakan pada pengembangan berikutnya. Setelah kategori dihapus, riwayat transaksi tetap ada, tetapi nama kategorinya tidak ditampilkan.
 
 ## 3.6 Modul Budget Management
 
@@ -354,13 +355,12 @@ Fitur ini memanfaatkan layanan AI eksternal melalui API untuk menganalisis infor
 **Alur proses:**
 
 1. Pengguna membuka fitur AI Budget Recommendation.
-2. Pengguna memilih satu atau beberapa kategori pengeluaran yang ingin dianalisis.
+2. Pengguna memilih satu kategori pengeluaran yang ingin dianalisis.
 3. Sistem mengambil informasi keuangan yang diperlukan sebagai masukan rekomendasi.
 4. Sistem mengirimkan permintaan kepada layanan AI melalui API.
 5. Layanan AI memproses informasi dan menghasilkan rekomendasi anggaran.
 6. Sistem menampilkan hasil rekomendasi kepada pengguna.
-7. Pengguna dapat memilih rekomendasi yang ingin diterapkan.
-8. Rekomendasi yang dipilih diteruskan ke Budget Management untuk diterapkan sebagai anggaran.
+7. Pengguna dapat menerapkan rekomendasi tersebut ke Budget Management.
 
 Rekomendasi AI berfungsi sebagai saran bagi pengguna. Pengguna tetap memiliki kendali untuk memilih rekomendasi yang akan diterapkan.
 
@@ -386,7 +386,7 @@ Produk yang tersedia mencakup:
 - Mengatur jumlah produk dalam keranjang.
 - Memilih produk yang akan dibeli.
 - Melakukan checkout.
-- Mengisi alamat pengiriman.
+- Menggunakan alamat pengiriman dari profil.
 - Memproses pembayaran melalui Midtrans.
 - Menampilkan status pesanan dan informasi pengiriman.
 
@@ -398,7 +398,7 @@ Produk yang tersedia mencakup:
 4. Pengguna dapat menambahkan produk ke Favorites, Cart, atau menggunakan Buy Now.
 5. Pengguna menentukan jumlah produk dan memilih produk yang akan dibeli apabila menggunakan Cart.
 6. Pengguna melanjutkan proses checkout.
-7. Pengguna mengisi alamat pengiriman.
+7. Pengguna mengisi alamat pengiriman. Nama, nomor telepon, dan alamat diambil dari profil. Checkout tidak dapat dilanjutkan jika alamat kosong.
 8. Sistem menyiapkan transaksi pembayaran dan menghubungkannya dengan Midtrans.
 9. Pengguna menyelesaikan pembayaran melalui layanan Midtrans.
 10. Sistem memperbarui informasi pembayaran dan status pesanan berdasarkan proses transaksi.
@@ -408,12 +408,12 @@ Produk yang tersedia mencakup:
 
 | Status | Keterangan |
 |---|---|
-| Menunggu Pembayaran | Pesanan telah dibuat dan menunggu penyelesaian pembayaran |
+| Menunggu Pembayaran | Pesanan menunggu pembayaran |
 | Diproses | Pembayaran telah berhasil dan pesanan sedang diproses |
-| Dikirim | Pesanan telah dikirim kepada pengguna |
-| Selesai | Pesanan telah selesai diproses dan diterima |
+| Dikirim | Otomatis setelah pembayaran berhasil dicatat |
+| Selesai | Pengguna menekan tombol Pesanan Diterima |
 
-Informasi pengiriman mencakup nomor resi apabila tersedia. Pengguna dapat menggunakan informasi tersebut untuk melakukan pelacakan melalui situs layanan kurir terkait.
+Informasi pengiriman mencakup nomor resi apabila tersedia. Pengguna dapat menggunakan informasi tersebut untuk melakukan pelacakan melalui situs layanan kurir terkait. Melalui History, pengguna dapat melihat seluruh pesanan serta melanjutkan, memeriksa, atau membatalkan pembayaran yang tertunda.
 
 Pembatalan pesanan hanya dapat dilakukan sebelum pembayaran diselesaikan. Pengelolaan produk dan pesanan dilakukan melalui pengelolaan data aplikasi, tanpa menyediakan dashboard admin khusus pada antarmuka pengguna.
 
@@ -445,7 +445,7 @@ Implementasi antarmuka menggunakan:
 | E-Toll Card Shop | Menampilkan produk kartu e-toll |
 | Favorites | Menampilkan produk yang disimpan sebagai favorit |
 | Cart | Mengelola produk yang akan dibeli |
-| Checkout | Mengelola proses checkout dan alamat pengiriman |
+| Checkout | Memproses checkout dengan alamat dari profil |
 | Orders | Menampilkan riwayat dan status pesanan |
 | Profile | Menampilkan dan mengubah informasi akun |
 | Notifications | Menampilkan peringatan anggaran dan notifikasi aplikasi |
@@ -517,6 +517,8 @@ Struktur berikut disusun berdasarkan definisi tabel yang dicantumkan pada dokume
 
 ### 5.4.3 Tabel `categories`
 
+Tabel ini tidak memiliki kolom pemilik kategori.
+
 | Atribut | Tipe Data | Keterangan / Constraint |
 |---|---|---|
 | `category_id` | `int` | PK |
@@ -544,7 +546,7 @@ Struktur berikut disusun berdasarkan definisi tabel yang dicantumkan pada dokume
 
 | Atribut | Tipe Data | Keterangan / Constraint |
 |---|---|---|
-| `account_id` | `int` | PK, FK → account_wallets.account_id |
+| `account_id` | `int` | PK, FK → account_wallets.account_id, Bagian dari UNIQUE gabungan |
 | `provider_name` | `varchar(50)` | Bagian dari UNIQUE gabungan |
 | `account_number` | `varchar(20)` | Bagian dari UNIQUE gabungan |
 
@@ -568,7 +570,7 @@ Struktur berikut disusun berdasarkan definisi tabel yang dicantumkan pada dokume
 |---|---|---|
 | `budget_id` | `int` | PK |
 | `user_id` | `int` | FK → users.user_id, bagian UNIQUE gabungan |
-| `category_id` | `int` | FK → categories.category_id, bagian UNIQUE gabungan |
+| `category_id` | `int` | FK → categories.category_id, bagian UNIQUE gabungan, boleh NULL |
 | `category_budget` | `decimal(18,2)` | — |
 | `threshold` | `decimal(5,2)` | — |
 | `start_date` | `date` | — |
@@ -674,6 +676,7 @@ Struktur berikut disusun berdasarkan definisi tabel yang dicantumkan pada dokume
 | `sale_date` | `datetime` | — |
 | `total` | `decimal(18,2)` | — |
 | `user_id` | `int` | FK → users.user_id |
+| `shipping_status` | `enum('SHIPPED','COMPLETED')` | NULL diperbolehkan, default SHIPPED |
 
 ### 5.4.19 Tabel `sale_details`
 
@@ -858,13 +861,12 @@ Fitur ini menggunakan layanan Google GenAI melalui API untuk memproses informasi
 **Proses sistem:**
 
 1. Pengguna membuka fitur AI Budget Recommendation.
-2. Pengguna memilih kategori pengeluaran yang ingin dianalisis.
+2. Pengguna memilih satu kategori pengeluaran yang ingin dianalisis.
 3. Sistem mengambil data keuangan yang diperlukan.
 4. Sistem mengirimkan permintaan analisis kepada layanan AI.
 5. Layanan AI memproses masukan dan menghasilkan rekomendasi.
 6. Sistem menerima dan menampilkan hasil rekomendasi kepada pengguna.
-7. Pengguna memilih rekomendasi yang ingin digunakan.
-8. Sistem menerapkan rekomendasi yang dipilih pada Budget Management.
+7. Pengguna dapat menerapkan rekomendasi tersebut ke Budget Management.
 
 **Keluaran sistem:**
 
@@ -872,7 +874,7 @@ Fitur ini menggunakan layanan Google GenAI melalui API untuk memproses informasi
 - Informasi analisis pengeluaran berdasarkan kategori yang dipilih.
 - Saran pengelolaan anggaran berdasarkan hasil analisis AI.
 
-Pengguna dapat memilih rekomendasi untuk lebih dari satu kategori. Rekomendasi yang dihasilkan tidak langsung mengubah anggaran tanpa tindakan pengguna.
+Setiap permintaan hanya untuk satu kategori. Untuk kategori lain, pengguna membuat permintaan baru. Anggaran tidak berubah tanpa tindakan pengguna.
 
 **Status implementasi:** Telah diimplementasikan.
 
@@ -906,7 +908,7 @@ Produk yang tersedia meliputi Mandiri e-money, BRIZZI, BCA Flazz, dan BNI TapCas
 5. Pengguna dapat memasukkan produk ke Cart atau memilih Buy Now.
 6. Pengguna menentukan jumlah produk dan memilih produk yang akan dibeli.
 7. Pengguna melanjutkan ke halaman Checkout.
-8. Pengguna mengisi alamat pengiriman.
+8. Pengguna mengisi alamat pengiriman. Nama, nomor telepon, dan alamat diambil dari profil. Checkout tidak dapat dilanjutkan jika alamat kosong.
 9. Sistem menyiapkan transaksi pembayaran melalui Midtrans.
 10. Pengguna menyelesaikan pembayaran.
 11. Sistem memperbarui informasi pembayaran dan status pesanan.
@@ -918,8 +920,8 @@ Produk yang tersedia meliputi Mandiri e-money, BRIZZI, BCA Flazz, dan BNI TapCas
 |---|---|
 | Menunggu Pembayaran | Pesanan menunggu pembayaran dari pengguna |
 | Diproses | Pesanan telah dibayar dan sedang diproses |
-| Dikirim | Pesanan telah dikirim |
-| Selesai | Pesanan telah selesai diproses dan diterima |
+| Dikirim | Otomatis setelah pembayaran berhasil dicatat |
+| Selesai | Pengguna menekan tombol Pesanan Diterima |
 
 Pembatalan pesanan hanya dapat dilakukan sebelum pembayaran diselesaikan. Informasi nomor resi ditampilkan apabila telah tersedia. Pengguna dapat melanjutkan pelacakan melalui situs layanan kurir terkait.
 
