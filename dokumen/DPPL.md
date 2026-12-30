@@ -490,7 +490,7 @@ ERD FinTrack menggambarkan 20 entitas beserta atribut dan hubungan antartabel. D
 
 **Gambar 5.1 Entity Relationship Diagram (ERD) FinTrack**
 
-![Entity Relationship Diagram FinTrack](images/ERD_FinTrack.svg)
+![Entity Relationship Diagram FinTrack](diagrams/ERD_FinTrack.svg)
 
 ## 5.4 Struktur Tabel Database
 
