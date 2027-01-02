@@ -2,6 +2,9 @@
 
 ### 📄 Class Diagram [Klik disini](https://app.diagrams.net/#G1TZTk5Ohq2ep4Crkf8NV1nfEAZyzS9t2O#%7B%22pageId%22%3A%22SSOpVx6V4zdg8AZLdFHl%22%7D)
 
+## Application Demo
+[![Watch Demo](https://img.shields.io/badge/Watch-FinTrack_Demo-blue?style=for-the-badge&logo=youtube)](./demoFintrack.mp4)
+
 ## Team Member
 
 | No | Nama Lengkap | NIM | 
@@ -301,12 +304,6 @@ Dokumentasi pengembangan aplikasi FinTrack meliputi:
 | User Manual | Panduan penggunaan aplikasi |
 | Presentation | Materi presentasi Tugas Besar |
 
-
-## Application Demo
-
-Video demonstrasi aplikasi FinTrack:
-
-[Watch FinTrack Demo](VIDEO_DEMO_URL)
 
 ## Project Status
 
