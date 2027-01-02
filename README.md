@@ -4,6 +4,7 @@
 
 ## Application Demo
 [![Watch Demo](https://img.shields.io/badge/Watch-FinTrack_Demo-blue?style=for-the-badge&logo=youtube)](./dokumen/demoFintrack.mp4)
+[![Google Drive](https://img.shields.io/badge/Alternative_Link-Google_Drive-34A853?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/drive/folders/1pldE1HeNduOVuaT7pJjDuoNJts02avRZ?usp=sharing)
 
 ## Team Member
 
