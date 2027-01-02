@@ -35,15 +35,15 @@
 
 # Daftar Isi
 
-1. Pendahuluan
-2. Perancangan Arsitektur Perangkat Lunak
-3. Perancangan Modul
-4. Perancangan Antarmuka
-5. Perancangan Data
-6. Perancangan Keamanan
-7. Lingkungan Implementasi dan Pengujian
-8. Perancangan Fitur AI dan E-Toll Card Shop
-9. Lampiran
+1. [Pendahuluan](#1-pendahuluan)
+2. [Perancangan Arsitektur Perangkat Lunak](#2-perancangan-arsitektur-perangkat-lunak)
+3. [Perancangan Modul](#3-perancangan-modul)
+4. [Perancangan Antarmuka](#4-perancangan-antarmuka)
+5. [Perancangan Data](#5-perancangan-data)
+6. [Perancangan Keamanan](#6-perancangan-keamanan)
+7. [Lingkungan Implementasi dan Pengujian](#7-lingkungan-implementasi-dan-pengujian)
+8. [Perancangan Fitur AI dan E-Toll Card Shop](#8-perancangan-fitur-ai-dan-e-toll-card-shop)
+9. [Lampiran](#9-lampiran)
 
 ---
 
