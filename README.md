@@ -5,7 +5,7 @@
 ## Team Member
 
 | No | Nama Lengkap | NIM | 
-| :---: | :--- | :--- | :--- |
+| :---: | :--- | :--- |
 | 1 | **Fathir Al Farih** | 103072400002 |
 | 2 | **Bethari Nevyta Amaries** | 103072430016 | 
 | 3 | **A’ilah Nailul Fa’izah** | 103072400042 | 
